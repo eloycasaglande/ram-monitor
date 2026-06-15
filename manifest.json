@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "RAM Monitor v3",
+  "version": "1.0",
+  "description": "Monitor de RAM leve, discreto e em tempo real direto na barra do seu Chrome.",
+  "permissions": [
+    "system.memory",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "RAM Monitor v3",
+    "default_popup": "popup.html"
+  }
+}

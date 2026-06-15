@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      margin: 0;
+      padding: 12px;
+      width: 280px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #0f172a;
+      color: #f1f5f9;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #94a3b8;
+    }
+    .card {
+      background-color: #131b2e;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .percentage-text {
+      font-size: 24px;
+      font-weight: 800;
+      font-family: monospace;
+      color: #ffffff;
+    }
+    .info-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #64748b;
+    }
+    .progress-track {
+      height: 8px;
+      width: 100%;
+      background-color: #1e293b;
+      border-radius: 4px;
+      margin-top: 8px;
+      overflow: hidden;
+      display: flex;
+    }
+    .progress-fill-chrome { background-color: #38bdf8; height: 100%; }
+    .progress-fill-apps { background-color: #c084fc; height: 100%; }
+    .legend-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      font-size: 9px;
+      font-family: monospace;
+      color: #94a3b8;
+      margin-top: 8px;
+    }
+    .btn-clean {
+      display: block;
+      width: 100%;
+      background-color: #10b981;
+      color: #0f172a;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 0;
+      font-weight: 750;
+      font-size: 11px;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 12px;
+      text-align: center;
+    }
+    .btn-clean:hover {
+      background-color: #059669;
+    }
+    .status-text {
+      font-size: 9px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+    canvas {
+      width: 100%;
+      height: 35px;
+      margin-top: 6px;
+      background-color: #0a0f1d;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">RAM Monitor v3</div>
+    <div style="font-size: 9px; font-family: monospace; color: #475569;">V1.0</div>
+  </div>
+
+  <div class="card">
+    <div class="metric-row">
+      <div>
+        <div class="info-label">Uso Global</div>
+        <div class="percentage-text"><span id="ram-pct">0</span>%</div>
+      </div>
+      <div style="text-align: right">
+        <div class="info-label" id="ram-status">Calculando...</div>
+        <div style="font-size: 9px; font-family: monospace;" id="ram-capacity">-- GB</div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="card">
+    <div class="info-label">Distribuição Estimada</div>
+    <div class="progress-track">
+      <div class="progress-fill-chrome" id="bar-chrome" style="width: 25%"></div>
+      <div class="progress-fill-apps" id="bar-apps" style="width: 45%"></div>
+    </div>
+    <div class="legend-row">
+      <div><span style="color: #38bdf8">●</span> Chrome: <span id="val-chrome">--</span></div>
+      <div><span style="color: #c084fc">●</span> System: <span id="val-apps">--</span></div>
+      <div><span style="color: #64748b">●</span> Livre: <span id="val-free">--</span></div>
+    </div>
+  </div>
+  
+
+  
+  <div class="card">
+    <div class="info-label" style="display: flex; justify-content: space-between;">
+      <span>Análise Histórica</span>
+      <span style="color: #10b981; font-family: monospace;">Acompanhamento</span>
+    </div>
+    <canvas id="sparkline"></canvas>
+  </div>
+  
+
+  
+  <button class="btn-clean" id="btn-gc">Limpar Cache do Navegador</button>
+  
+
+  <div style="font-size: 8px; color: #475569; text-align: center; margin-top: 10px;">
+    API chrome.system.memory v3
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
